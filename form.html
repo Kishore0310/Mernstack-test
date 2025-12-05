@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">  
+    <head> 
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+        <title>Job Application Form</title>
+        <script>
+        function handleSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById("name").value;
+            const age = document.getElementById("age").value;
+            const email = document.getElementById("email").value;
+            const position = document.getElementById("position").value;
+            const address = document.getElementById("address").value;
+            const dob = document.getElementById("dob").value;
+            const phone = document.getElementById("phone").value;
+
+            console.log("name:", name);
+            console.log("age:", age);
+            console.log("email:", email);
+            console.log("position:", position);
+            console.log("address:", address);
+            console.log("dob:", dob);
+            console.log("phone:", phone);
+
+            alert("Successfully Submitted");
+        }
+    </script>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 20px;
+            }
+            table {
+                width: 20%;
+                border-collapse: collapse;
+            }
+            td {
+                padding: 10px;
+            }
+            input[type="text"], input[type="email"], input[type="number"], input[type="date"], input[type="file"] {
+                width: 100%;
+                padding: 8px;
+                box-sizing: border-box;
+            }
+            input[type="button"] {
+                padding: 10px 20px;
+                background-color: #4CAF50;
+                color: white;
+                border: none;
+                cursor: pointer;
+            }
+            input[type="button"]:hover {
+                background-color: #45a049;
+            }
+            </style>
+    </head>
+    <body>
+        <h1>Job Application Form</h1>
+        <table>
+        <form action="/submit" method="post">
+            <tr>
+            <td><label for="name">Name:</label><br></td>
+            <td><input type="text" id="name" name="name" required><br><br></td>
+            </tr>
+
+            <tr>
+            <td><label for="email">Email:</label><br></td>
+            <td><input type="email" id="email" name="email" required><br><br></td>
+            </tr>
+
+            <tr>
+            <td><label for="address">Address:</label><br></td>
+            <td><input type="text" id="address" name="address" required><br><br></td>   
+            </tr>
+
+            <tr>
+            <td><label for="position">Position Applied For:</label><br></td>
+            <td><input type="text" id="position" name="position" required><br><br></td>
+            </tr>
+
+            <tr>
+            <td><label for="phone">Phone Number:</label><br></td>
+            <td><input type="number" id="phone" name="phone" pattern="[0-9]{10}" required><br><br></td>
+            </tr>
+
+            <tr>
+            <td><label for="dob">Date of Birth:</label><br></td>
+            <td><input type="date" id="dob" name="dob" required><br><br></td>
+            </tr>
+
+            <tr>
+            <td><label for="age">Age:</label><br></td>
+            <td><input type="number" id="age" name="age" min="24" required><br><br></td>
+            </tr>
+
+            <tr>
+            <td><label for="resume">Upload Resume:</label><br></td>
+            <td><input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx"><br><br></td>
+            </tr>
+
+            <tr>
+                <td colspan="2" style="text-align: center;"><input type="button" id="submit" value="Submit"></td>
+            </tr>
+        </form>
+        </table>
+    </body>
+</html>
